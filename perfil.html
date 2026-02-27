@@ -53,11 +53,7 @@
                     <span class="material-symbols-outlined">home</span>
                     <span>Inicio</span>
                 </a>
-                <a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary font-medium"
-                    href="perfil.html">
-                    <span class="material-symbols-outlined">person</span>
-                    <span>Mi Perfil</span>
-                </a>
+                <!-- Mi Perfil will be added dynamically by auth.js checkAuth() to avoid duplicates -->
             </nav>
             <div class="p-4 border-t border-slate-200 dark:border-slate-800">
                 <div class="flex items-center gap-3 p-2">
@@ -142,83 +138,7 @@
 
     <script src="js/api.js"></script>
     <script src="js/auth.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const user = JSON.parse(localStorage.getItem('user'));
-            if (!user) {
-                window.location.href = 'login.html';
-                return;
-            }
-            loadUserProfile();
-        });
-
-        async function loadUserProfile() {
-            const user = JSON.parse(localStorage.getItem('user'));
-            try {
-                const userData = await window.api.supabaseFetch(`cliente?email=eq.${user.email}`);
-                if (userData && userData.length > 0) {
-                    const profile = userData[0];
-                    document.getElementById('prof-nombres').value = profile.nombres || '';
-                    document.getElementById('prof-apellidos').value = profile.apellidos || '';
-                    document.getElementById('prof-email').value = profile.email || '';
-                    document.getElementById('prof-telefono').value = profile.telefono || '';
-                    document.getElementById('prof-documento').value = profile.documento || '';
-                    document.getElementById('prof-direccion').value = profile.direccion || '';
-                }
-            } catch (error) {
-                console.error('Error loading profile:', error);
-                Swal.fire('Error', 'No se pudo cargar la información del perfil', 'error');
-            }
-        }
-
-        document.getElementById('profile-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-
-            const nombres = document.getElementById('prof-nombres').value;
-            const apellidos = document.getElementById('prof-apellidos').value;
-            const telefono = document.getElementById('prof-telefono').value;
-            const documento = document.getElementById('prof-documento').value;
-            const direccion = document.getElementById('prof-direccion').value;
-
-            try {
-                Swal.fire({
-                    title: 'Sincronizando...',
-                    allowOutsideClick: false,
-                    didOpen: () => { Swal.showLoading(); }
-                });
-
-                const email = document.getElementById('prof-email').value;
-
-                await window.api.supabaseFetch(`cliente?email=eq.${email}`, {
-                    method: 'PATCH',
-                    body: {
-                        nombres,
-                        apellidos,
-                        telefono,
-                        documento,
-                        direccion
-                    }
-                });
-
-                const user = JSON.parse(localStorage.getItem('user'));
-                user.name = nombres;
-                localStorage.setItem('user', JSON.stringify(user));
-
-                Swal.fire({
-                    title: '¡Información Guardada!',
-                    text: 'Los datos de tu perfil y dirección se han actualizado.',
-                    icon: 'success',
-                    confirmButtonColor: '#135bec'
-                }).then(() => {
-                    window.location.reload();
-                });
-
-            } catch (error) {
-                console.error('Update error:', error);
-                Swal.fire('Error', 'No se pudo guardar la información: ' + error.message, 'error');
-            }
-        });
-    </script>
+    <script src="js/perfil.js"></script>
 </body>
 
 </html>
