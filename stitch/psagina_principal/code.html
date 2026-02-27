@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Work Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 180px;
+            gap: 1rem;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100">
+<div class="flex min-h-screen">
+<!-- Sidebar Navigation -->
+<aside class="w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hidden lg:flex flex-col sticky top-0 h-screen">
+<div class="p-6 flex items-center gap-3">
+<div class="bg-primary p-2 rounded-lg text-white">
+<span class="material-symbols-outlined">shopping_bag</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">ShopEasy</h1>
+</div>
+<nav class="flex-1 px-4 space-y-2 mt-4">
+<div class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 mb-2">Categories</div>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary font-medium" href="#">
+<span class="material-symbols-outlined text-primary">grid_view</span>
+<span>All Products</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">laptop_mac</span>
+<span>Electronics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">apparel</span>
+<span>Fashion</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">chair</span>
+<span>Home &amp; Living</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">face</span>
+<span>Beauty</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">sell</span>
+<span>Deals</span>
+</a>
+<div class="pt-8 text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 mb-2">Account</div>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">history</span>
+<span>Order History</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span>Wishlist</span>
+</a>
+</nav>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3 p-2">
+<img class="w-10 h-10 rounded-full border border-slate-200 dark:border-slate-700" data-alt="User profile avatar with friendly face" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHGWW9t7J5GF7ZtF6Vu48zoH2GJzg_jm-v7iTEFXof8iz718Tm4DsH9B67v0pE3hfz_MlBikU53XqYspVwhj0ErhzRIs3Z9pH0_bQW6OMrOFdmM-AQZiHULoNlmBk335qvHnqNPCnoROVDiikt1TDRUwBisfQZZ7aKbVMGptcGODh15HkqLYYeG82inX1V562wK4PV6c2hT1POD8SIcHuBZZPvWxTvdpwSU33T7iQlDigTUPoLoGZlWaQBpNfC4naoR4ealah6IC93"/>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-semibold truncate">Alex Johnson</p>
+<p class="text-xs text-slate-500 truncate">Premium Member</p>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-lg">settings</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col h-screen overflow-y-auto">
+<!-- Header -->
+<header class="sticky top-0 z-10 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-8 py-4 flex items-center justify-between">
+<div class="flex-1 max-w-xl relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-xl focus:ring-2 focus:ring-primary text-sm transition-all" placeholder="Search for products, brands and more..." type="text"/>
+</div>
+<div class="flex items-center gap-4 ml-6">
+<button class="relative p-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+</button>
+<button class="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-lg font-medium text-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-lg">shopping_cart</span>
+<span>Cart (3)</span>
+</button>
+</div>
+</header>
+<!-- Content -->
+<div class="p-8 max-w-7xl mx-auto w-full">
+<div class="mb-8 flex justify-between items-end">
+<div>
+<h2 class="text-3xl font-black tracking-tight text-slate-900 dark:text-white">Discover Trends</h2>
+<p class="text-slate-500 dark:text-slate-400 mt-1">Curated products for your lifestyle.</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 text-sm font-medium border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800">Newest</button>
+<button class="px-4 py-2 text-sm font-medium bg-slate-900 text-white dark:bg-white dark:text-slate-900 rounded-lg">Popular</button>
+</div>
+</div>
+<!-- Bento Grid -->
+<div class="bento-grid">
+<!-- Large Featured Card -->
+<div class="col-span-2 row-span-2 relative overflow-hidden rounded-xl bg-primary group">
+<div class="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white via-transparent to-transparent"></div>
+<div class="relative h-full p-8 flex flex-col justify-end z-10">
+<span class="bg-white/20 backdrop-blur-md text-white text-xs font-bold px-3 py-1 rounded-full w-fit mb-4">SEASON SALE</span>
+<h3 class="text-4xl font-black text-white leading-tight mb-4">Premium Audio <br/>Experience</h3>
+<p class="text-white/80 max-w-xs mb-6">Experience crystal clear sound with our latest noise-canceling collection.</p>
+<button class="bg-white text-primary px-6 py-3 rounded-lg font-bold text-sm w-fit transition-transform hover:scale-105">Shop Collection</button>
+</div>
+<div class="absolute top-4 right-4 w-64 h-64 bg-white/10 rounded-full blur-3xl -z-0"></div>
+<img class="absolute top-0 right-0 h-full w-2/3 object-contain object-right p-8 opacity-90 transition-transform duration-500 group-hover:scale-110" data-alt="High-end noise canceling wireless headphones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGpBC1fgP9emdf-nygpV0RWREjToFb4_lWR6I2uGTCKHi_8NBrvoG3tF6riO3Amgz5-APe-dBO_RmOyoC_xu35gNxFdo128q_gPpdPXL0v-p8sASRTRu1FraIpfnQ0U6G40KSgieTSBh203K6AB5pG-KOoMIbCwut8FLDqaJCrIMnD-ztOI24VtLyNT1ycI-Q3NTTwEsCL8-WG3OXJgBrt0x6z3ZBvoXiYXMDzMq8umYPV6yQi2pTXsYDcEruUhiPFIiIVEsLetQJ_"/>
+</div>
+<!-- Medium Horizontal Card -->
+<div class="col-span-2 row-span-1 relative overflow-hidden rounded-xl bg-slate-200 dark:bg-slate-800 group">
+<div class="absolute inset-0 flex items-center justify-between p-8">
+<div class="z-10">
+<h4 class="text-xl font-bold">New Fashion Arrivals</h4>
+<p class="text-slate-500 mt-1 text-sm">Summer 2024 Collection</p>
+<a class="inline-flex items-center gap-1 text-primary font-bold text-sm mt-3 group" href="#">
+                                    Browse Now
+                                    <span class="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1">arrow_forward</span>
+</a>
+</div>
+<img class="h-full w-auto object-contain transition-transform duration-500 group-hover:scale-105" data-alt="Trendy summer fashion accessories and apparel" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBc0OYGlUvq6gdlvrV3UHehrz5mzYGQI1OL5FbbTKssbzYtmH7PRd9rh2uXDaYD9WOjmBVaevPkx1Z7mtBdThzz9mxC5EdbG_c4OKTVdX4LrpiAvjmFjrHW0vZwtAu5lzQnoca-XYifa5_OVV0FLWCXldzaZVFM1E-bcIdIyQNz5pTQfnlLfFUnU8iZOyt7sMhPUf5tB_jJcM19Bx6bP5jak9Dmqdrke7iU_30Hsf9qeyz8qpXOV4FPvCSEA8IEoBJ0g-qQ2MYPNoFS"/>
+</div>
+</div>
+<!-- Small Square Card (Deal) -->
+<div class="col-span-1 row-span-1 relative overflow-hidden rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-100 dark:border-amber-900/30 group">
+<div class="p-6 h-full flex flex-col justify-between">
+<div>
+<div class="w-10 h-10 bg-amber-500 text-white rounded-lg flex items-center justify-center mb-4">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+<h4 class="font-bold text-amber-900 dark:text-amber-100">Flash Deals</h4>
+<p class="text-xs text-amber-700 dark:text-amber-300 mt-1">Up to 60% OFF</p>
+</div>
+<div class="text-2xl font-black text-amber-600">22:15:04</div>
+</div>
+</div>
+<!-- Small Square Card (Support) -->
+<div class="col-span-1 row-span-1 relative overflow-hidden rounded-xl bg-slate-900 dark:bg-slate-100 group">
+<div class="p-6 h-full flex flex-col justify-between text-white dark:text-slate-900">
+<h4 class="font-bold">Member <br/>Benefits</h4>
+<div class="flex items-end justify-between">
+<span class="text-xs opacity-70">Free shipping on <br/>all orders</span>
+<span class="material-symbols-outlined text-3xl">verified</span>
+</div>
+</div>
+</div>
+<!-- Wide Product Card -->
+<div class="col-span-3 row-span-1 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 flex items-center justify-between group">
+<div class="flex items-center gap-6">
+<div class="w-32 h-32 bg-slate-50 dark:bg-slate-800 rounded-lg overflow-hidden flex items-center justify-center">
+<img class="h-24 object-contain transition-transform group-hover:scale-110" data-alt="Minimalist modern smart watch white band" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC25_FmW6JGnhQ3mIcd7Tbr8vxNve_DDhzBd2NzB-hxp2uAVs_SlfY-8yxfvx2qxU_XPWHRMTgIj4ntX94BI0DLdOpRBzlgplwaJCJgJZwZAbRIH1ML-co68cUsZaUXhB7i8t9M2e8YvJq1wYt8PL0slWT-98PfyyRyPRaC6INel56ke90MmWFTM1qP919-tvSN99dCCSDmpZO0saDRnBNS4Z2HSxzPqMGwY3Yc1L9Vrn5BXOCVB65ABClWEX_RbAjMboh9jCPdxXhk"/>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="text-xs font-bold text-primary uppercase">New Release</span>
+<div class="flex gap-0.5">
+<span class="material-symbols-outlined text-xs text-amber-400 fill-amber-400">star</span>
+<span class="material-symbols-outlined text-xs text-amber-400 fill-amber-400">star</span>
+<span class="material-symbols-outlined text-xs text-amber-400 fill-amber-400">star</span>
+<span class="material-symbols-outlined text-xs text-amber-400 fill-amber-400">star</span>
+<span class="material-symbols-outlined text-xs text-slate-300">star</span>
+</div>
+</div>
+<h4 class="text-xl font-bold">Horizon Smartwatch Series 7</h4>
+<p class="text-slate-500 text-sm mt-1 max-w-sm">Advanced health monitoring with up to 10 days of battery life.</p>
+</div>
+</div>
+<div class="text-right">
+<div class="text-2xl font-black text-slate-900 dark:text-white">$299.00</div>
+<button class="mt-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-6 py-2 rounded-lg text-sm font-bold hover:bg-primary dark:hover:bg-primary dark:hover:text-white transition-colors">Add to Cart</button>
+</div>
+</div>
+<!-- Category Tile -->
+<div class="col-span-1 row-span-1 bg-primary/10 rounded-xl flex flex-col items-center justify-center gap-3 p-6 group cursor-pointer border border-primary/20 hover:border-primary transition-all">
+<div class="w-14 h-14 bg-white dark:bg-slate-800 rounded-full flex items-center justify-center text-primary shadow-sm group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">desktop_windows</span>
+</div>
+<span class="font-bold text-primary">Computing</span>
+</div>
+</div>
+<!-- Secondary Grid / New Arrivals -->
+<div class="mt-12">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-2xl font-bold">New Arrivals</h3>
+<a class="text-primary font-semibold text-sm hover:underline" href="#">View all new products</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Product Card -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden group">
+<div class="aspect-square bg-slate-50 dark:bg-slate-800 relative">
+<img class="w-full h-full object-contain p-8 group-hover:scale-110 transition-transform duration-300" data-alt="Ergonomic mechanical keyboard with RGB lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBE_Wyxk-fzojUequeHICR8tQS3BPUJcZzkc33SEAiYE0ejmvZ1fb974A_ilLDf956wxU_A-NwOBhV2BLRYWArXLJiDDiOUAfaQZvplXOkAg-wVF_HBGbDPYyT5c-ZdxgwzhFPGZlKaKQT5WkasRnBMdCr1U-t9L22OkRaZ4r9Uo6slW3PIGrTJMJru-BIT1gYvTZL-hdJtcmnB2ohgGukNKbU_FOXzTbRCgn5YHn7EIs4yDyl97HzsIFzZQGIUoeJ68USJOoWEzEkm"/>
+<button class="absolute top-3 right-3 p-2 bg-white/80 dark:bg-slate-800/80 backdrop-blur rounded-full text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-lg">favorite</span>
+</button>
+</div>
+<div class="p-4">
+<p class="text-xs text-slate-400 font-medium mb-1">TECH ACCESSORIES</p>
+<h5 class="font-bold text-slate-900 dark:text-white truncate">Pro-Level Mechanical Keyboard</h5>
+<div class="flex items-center justify-between mt-3">
+<span class="text-lg font-black">$129.99</span>
+<button class="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden group">
+<div class="aspect-square bg-slate-50 dark:bg-slate-800 relative">
+<img class="w-full h-full object-contain p-8 group-hover:scale-110 transition-transform duration-300" data-alt="Minimalist design reusable water bottle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAZWCtj0l_j5d1INOuotfvuDHqZW93Fahhvmpnki7Q3x_IC1ihnjYSTMeMFRIh_4IDbQOBWpEWeaQ-S388EnaaLoYsJ_z8xB5A4PfDjK5DuUkvKzRem6lANPsS6jduaY_AT3rtCv8Ve_I7RUa9qLjjdOKvEBV0SLQgle55qnZwW46x2E7Mr3h6Sz_aEQT3xCYwUBGBwe-N4Zf6f0w_0OP1skFh6pEDuZku7LE697WAG-eB8ufJKUMO8IzQeUavT2V1tqSdl6EmxXj8"/>
+<button class="absolute top-3 right-3 p-2 bg-white/80 dark:bg-slate-800/80 backdrop-blur rounded-full text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-lg">favorite</span>
+</button>
+</div>
+<div class="p-4">
+<p class="text-xs text-slate-400 font-medium mb-1">LIFESTYLE</p>
+<h5 class="font-bold text-slate-900 dark:text-white truncate">Eco-Friendly Steel Bottle</h5>
+<div class="flex items-center justify-between mt-3">
+<span class="text-lg font-black">$34.50</span>
+<button class="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden group">
+<div class="aspect-square bg-slate-50 dark:bg-slate-800 relative">
+<img class="w-full h-full object-contain p-8 group-hover:scale-110 transition-transform duration-300" data-alt="Smart minimalist coffee maker" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5CMptMBHLn9Bm8xrIAvKubenw18abecOhsxUmpGdyTU_iV_AwFhX4AbEEUpKsSGQV0S7KAh7ZF8DosbVXQi17_UwpAR0gbUoCv5S0iEV63dRYZBsybDkaz1L9QIYRVlL9Lwk2vWpeH58jXCHQF13kLH9qVtvr_nx-LKGhumwaOvDl55hMsTU2PvqpJOD4345I_8Sc4ucWLzl6X_HBW5HRQ0wOKM1r5K5IQ-aOnSsfHgZr3WzFgVcmm1pI2uvK0wXFZV5fheA1iLJg"/>
+<button class="absolute top-3 right-3 p-2 bg-white/80 dark:bg-slate-800/80 backdrop-blur rounded-full text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-lg">favorite</span>
+</button>
+</div>
+<div class="p-4">
+<p class="text-xs text-slate-400 font-medium mb-1">HOME APPLIANCE</p>
+<h5 class="font-bold text-slate-900 dark:text-white truncate">Precision Smart Coffee Maker</h5>
+<div class="flex items-center justify-between mt-3">
+<span class="text-lg font-black">$189.00</span>
+<button class="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden group">
+<div class="aspect-square bg-slate-50 dark:bg-slate-800 relative">
+<img class="w-full h-full object-contain p-8 group-hover:scale-110 transition-transform duration-300" data-alt="Canvas weekend travel bag with leather straps" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA14Xo_9-zoisJmpm6aPa19uacrv5KkBewBQTECtozf0H4kkZAo8L_wIeBI29tclXhMVQPLm4FshCgDgUihY2urxm6juCjpaQQEfgi8wZbVUGxBOu2dvx6YZD8cc0UUSGKbw1swgj8J7Po9bzTk-UZBPmlH2adUZSMYrit5YfqWnOX8gq6kiXJ4_eO9220UFje-3rKo9BFr1XFTjfHAUuHLFmupbrV8WB8mjoZNoIprCd-qjEGQ6cyspgdLkME0Ix9y_YiSd6UpuiKr"/>
+<button class="absolute top-3 right-3 p-2 bg-white/80 dark:bg-slate-800/80 backdrop-blur rounded-full text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-lg">favorite</span>
+</button>
+</div>
+<div class="p-4">
+<p class="text-xs text-slate-400 font-medium mb-1">TRAVEL</p>
+<h5 class="font-bold text-slate-900 dark:text-white truncate">Urban Weekender Duffle Bag</h5>
+<div class="flex items-center justify-between mt-3">
+<span class="text-lg font-black">$85.00</span>
+<button class="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Banner Section -->
+<div class="mt-12 rounded-2xl bg-slate-900 dark:bg-primary p-12 relative overflow-hidden text-white">
+<div class="relative z-10 max-w-lg">
+<h2 class="text-4xl font-black mb-4">Join our newsletter and get 15% off</h2>
+<p class="text-slate-300 dark:text-white/80 mb-8">Be the first to know about new arrivals and exclusive deals.</p>
+<form class="flex gap-2">
+<input class="flex-1 rounded-lg bg-white/10 border-white/20 text-white placeholder:text-slate-400 focus:ring-white px-4 py-3" placeholder="Your email address" type="email"/>
+<button class="bg-white text-slate-900 px-6 py-3 rounded-lg font-bold hover:bg-slate-100 transition-colors">Subscribe</button>
+</form>
+</div>
+<div class="absolute top-0 right-0 h-full w-1/3 opacity-20 hidden md:block">
+<svg class="w-full h-full" viewbox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<path d="M44.7,-76.4C58.8,-69.2,71.8,-59.1,79.6,-45.8C87.4,-32.6,90,-16.3,88.5,-0.9C87,14.5,81.4,29,73.6,42.2C65.8,55.4,55.8,67.3,43,74.3C30.2,81.3,15.1,83.4,0,83.4C-15.1,83.4,-30.2,81.3,-43,74.3C-55.8,67.3,-65.8,55.4,-73.6,42.2C-81.4,29,-87,14.5,-88.5,-0.9C-90,-16.3,-87.4,-32.6,-79.6,-45.8C-71.8,-59.1,-58.8,-69.2,-44.7,-76.4C-30.6,-83.6,-15.3,-87.8,0,-87.8C15.3,-87.8,30.6,-83.6,44.7,-76.4Z" fill="#FFFFFF" transform="translate(100 100)"></path>
+</svg>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="mt-auto border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-8 py-10">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-8">
+<div class="max-w-xs">
+<div class="flex items-center gap-2 mb-4 text-primary font-bold">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span>ShopEasy</span>
+</div>
+<p class="text-sm text-slate-500 dark:text-slate-400">Your ultimate destination for curated lifestyle products. Shop with ease and quality.</p>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-8">
+<div>
+<h6 class="font-bold mb-4 text-sm">Shop</h6>
+<ul class="space-y-2 text-sm text-slate-500 dark:text-slate-400">
+<li><a class="hover:text-primary transition-colors" href="#">Electronics</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Fashion</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Accessories</a></li>
+</ul>
+</div>
+<div>
+<h6 class="font-bold mb-4 text-sm">Company</h6>
+<ul class="space-y-2 text-sm text-slate-500 dark:text-slate-400">
+<li><a class="hover:text-primary transition-colors" href="#">About Us</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Careers</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Contact</a></li>
+</ul>
+</div>
+<div>
+<h6 class="font-bold mb-4 text-sm">Help</h6>
+<ul class="space-y-2 text-sm text-slate-500 dark:text-slate-400">
+<li><a class="hover:text-primary transition-colors" href="#">Support</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Shipping</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Returns</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto mt-12 pt-8 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center text-xs text-slate-400">
+<p>© 2024 ShopEasy Inc. All rights reserved.</p>
+<div class="flex gap-4">
+<a class="hover:text-primary" href="#">Terms</a>
+<a class="hover:text-primary" href="#">Privacy</a>
+</div>
+</div>
+</footer>
+</main>
+</div>
+</body></html>

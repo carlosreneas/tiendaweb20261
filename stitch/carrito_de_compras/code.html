@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Work Sans', sans-serif; }
+        .material-symbols-outlined { font-size: 20px; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 w-full border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-16">
+<div class="flex items-center gap-4">
+<div class="bg-primary p-1.5 rounded-lg text-white">
+<span class="material-symbols-outlined">shopping_bag</span>
+</div>
+<h2 class="text-xl font-bold tracking-tight">TechStore</h2>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Shop</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Categories</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Deals</a>
+</nav>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors relative">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">3</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden ml-2">
+<img alt="User Profile" data-alt="User profile portrait photo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA94SuNcrUZQp1rpUQxn6nzzofMKhxhpWz1TeMhM6zhpWRcj5Rp7c1pU0MipamnQHeIuFiJ06gbqgXZYsV6og3k2QrAgZt6rfPD6897fAkkHP958kvSEj1_hy44m6nEzf-dS_gI7vdyXhWGeQtxpg9ZE4PJlIVwdu_ALTL-xZpFMxOmy25ojmE51Z5NALmIQWYyw8r4dTxd9gGvNPS0sB4_0G0y3xKenqsb9RykvAOgsI5ngDboVrcRKoE-tVsNdAxgwhKgG74xsB5c"/>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<div class="flex flex-col gap-2 mb-8">
+<h1 class="text-4xl font-black tracking-tight">Shopping Cart</h1>
+<p class="text-slate-500 dark:text-slate-400">You have 3 items in your cart.</p>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Left Column: Cart Items -->
+<div class="lg:col-span-8 space-y-4">
+<!-- Bento Card: Item 1 -->
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center gap-6">
+<div class="w-full sm:w-32 h-32 rounded-lg bg-slate-100 dark:bg-slate-800 flex-shrink-0 overflow-hidden border border-slate-100 dark:border-slate-700">
+<img class="w-full h-full object-cover" data-alt="Premium wireless noise cancelling headphones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAAGl68ivTka1x50PC29DOhi-IhtON9s4FrxuuxRLFZlf2fATZFB68JH0qixUYMpONQjcwKf7dthzscu2W2kwQPxCVDKU27FTtGTvJB8kEuHvIFR8NSdnTKfPNDvz5ujjU17Jpxvg304-P4zZDTgHiHKMSrWfARKCbelJ9D8NAAvof3-s9Z8g18mSHUNenY7hD-4w7vrtOGa392StWioHmlaOWgt-uHEQUHmjuSrFXV3tzIlrHHY13Cdt5Sur84uSrff1xJY1QIxSK"/>
+</div>
+<div class="flex-1 space-y-1 w-full">
+<div class="flex justify-between items-start">
+<h3 class="text-lg font-bold">Premium Wireless Headphones</h3>
+<button class="text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Space Gray • Noise Cancelling</p>
+<div class="flex items-center justify-between mt-4 pt-4 border-t border-slate-50 dark:border-slate-800">
+<div class="flex items-center gap-3 bg-slate-50 dark:bg-slate-800 p-1 rounded-lg">
+<button class="h-8 w-8 flex items-center justify-center rounded-md hover:bg-white dark:hover:bg-slate-700 transition-shadow">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<span class="w-6 text-center font-bold">1</span>
+<button class="h-8 w-8 flex items-center justify-center rounded-md hover:bg-white dark:hover:bg-slate-700 transition-shadow">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+<p class="text-lg font-bold text-primary">$299.00</p>
+</div>
+</div>
+</div>
+<!-- Bento Card: Item 2 -->
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center gap-6">
+<div class="w-full sm:w-32 h-32 rounded-lg bg-slate-100 dark:bg-slate-800 flex-shrink-0 overflow-hidden border border-slate-100 dark:border-slate-700">
+<img class="w-full h-full object-cover" data-alt="Minimalist wrist watch with leather strap" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-g-9Fvi-ssKOJ-3YLPs3kApimydNznZcH6DXWB86vMTlqMIbmpBJ4PHN9I39sQ03VED-2PiFJAsChxtC-KLmYkvSjKmEI4g88TtB2VNi4tAKDLXpD3rPZ9nYQlTyoEqIVCJ7VdQZbS5qB1uF-WENF0Zy17dlzOk5xG_-fr0xE1Bnddu_om6AT4mcOHkgHo11PyriQIl2l-1wlk_mndorfdihcDDXVmNLW1F0oMCa1Kesb8N46Bkdvk81GE3HnNBoc6KSsZehT7Sb7"/>
+</div>
+<div class="flex-1 space-y-1 w-full">
+<div class="flex justify-between items-start">
+<h3 class="text-lg font-bold">Minimalist Smart Watch</h3>
+<button class="text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Onyx Black • 44mm</p>
+<div class="flex items-center justify-between mt-4 pt-4 border-t border-slate-50 dark:border-slate-800">
+<div class="flex items-center gap-3 bg-slate-50 dark:bg-slate-800 p-1 rounded-lg">
+<button class="h-8 w-8 flex items-center justify-center rounded-md hover:bg-white dark:hover:bg-slate-700 transition-shadow">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<span class="w-6 text-center font-bold">1</span>
+<button class="h-8 w-8 flex items-center justify-center rounded-md hover:bg-white dark:hover:bg-slate-700 transition-shadow">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+<p class="text-lg font-bold text-primary">$189.00</p>
+</div>
+</div>
+</div>
+<!-- Bento Card: Item 3 -->
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center gap-6">
+<div class="w-full sm:w-32 h-32 rounded-lg bg-slate-100 dark:bg-slate-800 flex-shrink-0 overflow-hidden border border-slate-100 dark:border-slate-700">
+<img class="w-full h-full object-cover" data-alt="Retro polaroid camera on plain background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAa5W3XTDnx98badq84Doe0bt_WpwBC0E5DdMbXxPstfyZtuRbqXFCovXWHzImuFjfxt7DfEQWgqmBa2fA7MsR_1_6ymliatUMTVeA-MqsECG647oHioAJ02X4CeLRcKCz9ZG7zr_enlwjngx6iveQH5L71J2A7vYn5sSaC1DR29pNWKB4BTXJoW8M22DgBYEicpTWV5i2yIOSSU9CSEUbOPEF4Ie8sQsj_ob-9o7IGw6jIE1QCjd-nhM4N47AV-7_W4zKb-E1_YBCi"/>
+</div>
+<div class="flex-1 space-y-1 w-full">
+<div class="flex justify-between items-start">
+<h3 class="text-lg font-bold">Retro Instant Camera</h3>
+<button class="text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Arctic White • Bundle Pack</p>
+<div class="flex items-center justify-between mt-4 pt-4 border-t border-slate-50 dark:border-slate-800">
+<div class="flex items-center gap-3 bg-slate-50 dark:bg-slate-800 p-1 rounded-lg">
+<button class="h-8 w-8 flex items-center justify-center rounded-md hover:bg-white dark:hover:bg-slate-700 transition-shadow">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<span class="w-6 text-center font-bold">1</span>
+<button class="h-8 w-8 flex items-center justify-center rounded-md hover:bg-white dark:hover:bg-slate-700 transition-shadow">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+<p class="text-lg font-bold text-primary">$120.00</p>
+</div>
+</div>
+</div>
+<!-- Promotional Bento Section -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="bg-primary/10 border border-primary/20 p-6 rounded-xl flex items-center gap-4">
+<div class="bg-primary text-white p-3 rounded-full">
+<span class="material-symbols-outlined">local_shipping</span>
+</div>
+<div>
+<h4 class="font-bold text-primary">Free Shipping</h4>
+<p class="text-xs text-slate-600 dark:text-slate-400">On all orders over $500</p>
+</div>
+</div>
+<div class="bg-slate-100 dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center gap-4">
+<div class="bg-slate-200 dark:bg-slate-700 p-3 rounded-full">
+<span class="material-symbols-outlined">verified</span>
+</div>
+<div>
+<h4 class="font-bold">Safe Checkout</h4>
+<p class="text-xs text-slate-600 dark:text-slate-400">256-bit SSL encrypted</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Summary -->
+<div class="lg:col-span-4 space-y-6">
+<!-- Order Summary Bento -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 sticky top-24">
+<h2 class="text-xl font-bold mb-6">Order Summary</h2>
+<div class="space-y-4">
+<div class="flex justify-between text-slate-600 dark:text-slate-400">
+<span>Subtotal</span>
+<span class="font-medium text-slate-900 dark:text-slate-100">$608.00</span>
+</div>
+<div class="flex justify-between text-slate-600 dark:text-slate-400">
+<span>Shipping</span>
+<span class="font-medium text-green-600">FREE</span>
+</div>
+<div class="flex justify-between text-slate-600 dark:text-slate-400">
+<span>Estimated Tax</span>
+<span class="font-medium text-slate-900 dark:text-slate-100">$48.64</span>
+</div>
+<div class="border-t border-slate-100 dark:border-slate-800 pt-4 mt-4">
+<div class="flex justify-between items-center mb-6">
+<span class="text-lg font-bold">Total</span>
+<span class="text-2xl font-black text-primary">$656.64</span>
+</div>
+</div>
+<!-- Promo Code Input -->
+<div class="relative mb-6">
+<input class="w-full bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg py-3 px-4 text-sm focus:ring-primary focus:border-primary" placeholder="Promo code" type="text"/>
+<button class="absolute right-2 top-2 px-3 py-1 bg-slate-900 dark:bg-slate-700 text-white text-xs font-bold rounded-md hover:bg-slate-800 transition-colors">
+                                Apply
+                            </button>
+</div>
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-xl transition-all shadow-lg shadow-primary/25 flex items-center justify-center gap-2">
+<span>Checkout Now</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<div class="flex items-center justify-center gap-4 pt-4 grayscale opacity-50">
+<span class="material-symbols-outlined">credit_card</span>
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="material-symbols-outlined">token</span>
+</div>
+</div>
+</div>
+<!-- Bento Section: Support -->
+<div class="bg-primary/5 dark:bg-primary/10 p-6 rounded-xl border border-primary/20">
+<div class="flex items-start gap-4">
+<div class="text-primary">
+<span class="material-symbols-outlined">help</span>
+</div>
+<div>
+<h4 class="font-bold text-sm">Need Help?</h4>
+<p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Our support team is available 24/7 to help you with your order.</p>
+<a class="text-primary text-xs font-bold mt-2 inline-block hover:underline" href="#">Contact Support</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bento Grid: Recommended Items -->
+<div class="mt-16 mb-12">
+<h3 class="text-2xl font-black tracking-tight mb-8">You might also like</h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary/50 transition-colors group">
+<div class="aspect-square rounded-lg bg-slate-100 dark:bg-slate-800 mb-3 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform" data-alt="High quality tablet on a desk" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkkYar_LPty_25pwnC9zkA1TCEOGKjmN64aimgdKqx-8encCMu8xJaxP22e0F-ySMJ6ACo_sHZ3KO0ui4eGz2p1wpWmoa891eXlcECNANib2qZ-pzMur-H2P5wR8roQP1IaRfl4R0W_XcsvJn5yepkesp1oC2C2M41g9cHwhpIka3TO6C4vo-EOcL6HzigPBBGt6OYl-q1FQOwz4-r7QsWeTtSKrWZFkGE5Q_1kK0Nnwhd_aHd6yotDskO1IR6WZ-88tpQMGF4njYd"/>
+</div>
+<p class="text-sm font-bold truncate">Pro Tablet 11"</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">$799.00</p>
+</div>
+<div class="bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary/50 transition-colors group">
+<div class="aspect-square rounded-lg bg-slate-100 dark:bg-slate-800 mb-3 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform" data-alt="Ergonomic vertical mouse" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDt1h-gqFCrXUXtkmt5glojINjRrBsEgZ4Jap6N-kvC9Fo4CbpaUP4RUa2KH0ytMdTI1N_90AKAChJiH5p8agquCLiCaewgXSdkHeKDVXrR2EAdD7fmnT3CnPKXBDonzz6sVm05pcwRw4cg-TY6g9feHTMTlkvi7E0cQ1dgxhj9PzdmVadYoyzL4Rm65gABuGJ77KvFbv3U7Z1J2Zf3eItY1rRMe0hTLfww-9D9Z7ARM_YjUourgaufbVw11e4w9YrHV0jd-HhrBVwX"/>
+</div>
+<p class="text-sm font-bold truncate">Ergo Mouse</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">$49.00</p>
+</div>
+<div class="bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary/50 transition-colors group">
+<div class="aspect-square rounded-lg bg-slate-100 dark:bg-slate-800 mb-3 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform" data-alt="Modern smartphone next to books" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjY_nHWk2ZSKCS5KFS1SNsbDuEAgKcCzh-gAgQBNg2OAQ1r6aoc0-k0ETXoTUqTXpXZB84SrcVs1a91OGcwDbGiW_6W-ezImPHvog97U4NL0aaZ_0J_cDzL5tksxaXf-zPhy8X3iwF9KBLK_LUe0ewGvDw0wJDkW-deBJoVMlgpHG2sTnT4ij2wgSk073kUihsyHQYxqlKMZNBVglOnwsKc_X8fFqKBYiZOhkJC6aRucoNVrxfiwXZKhcklFXHAGZvXzMvrxi4IXE0"/>
+</div>
+<p class="text-sm font-bold truncate">Phone Case Pro</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">$25.00</p>
+</div>
+<div class="bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary/50 transition-colors group">
+<div class="aspect-square rounded-lg bg-slate-100 dark:bg-slate-800 mb-3 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform" data-alt="Mechanical gaming keyboard" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMJhj0p2SKkl3JS3cPhqorT2y6mRWJ57L5DUDThvNLPFxCXXGbHvXnSuEb6jcuxOtId0hGcMT3x1206v954ADCyArHwGCgMdXgCWZcGe1OrVA3I46bqeTzdYZ2PXWCmIXEWeSRtK8Cy_ADhqxnAF63Bnadcz0SpXG0G1-tglPZ8vkge9NDT0xKNZoUiEcmURvHV_GWj3HQDRKeu6TaXWGAGXNl1vXZZ8gOiTxPtTjGcjLTfOF0iY3dUGku-R09gxCIAaf9ywrOOqDN"/>
+</div>
+<p class="text-sm font-bold truncate">Mechanical Keyboard</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">$129.00</p>
+</div>
+</div>
+</div>
+</main>
+<footer class="bg-white dark:bg-background-dark border-t border-slate-200 dark:border-slate-800 py-12">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+<div class="flex justify-center gap-6 mb-8">
+<a class="text-slate-400 hover:text-primary transition-colors" href="#">Returns Policy</a>
+<a class="text-slate-400 hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="text-slate-400 hover:text-primary transition-colors" href="#">Terms of Service</a>
+</div>
+<p class="text-slate-400 text-sm">© 2024 TechStore UI Design. All rights reserved.</p>
+</div>
+</footer>
+</body></html>

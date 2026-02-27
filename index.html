@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>ShopEasy - Online Store</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100">
+    <div class="flex min-h-screen">
+        <!-- Sidebar Navigation -->
+        <aside
+            class="w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hidden lg:flex flex-col sticky top-0 h-screen">
+            <div class="p-6 flex items-center gap-3">
+                <div class="bg-primary p-2 rounded-lg text-white">
+                    <span class="material-symbols-outlined">shopping_bag</span>
+                </div>
+                <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">ShopEasy</h1>
+            </div>
+            <nav class="flex-1 px-4 space-y-2 mt-4">
+                <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 mb-2">Categories</div>
+                <div id="categories-container" class="space-y-1">
+                    <a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary font-medium"
+                        href="#" onclick="loadProducts()">
+                        <span class="material-symbols-outlined text-primary">grid_view</span>
+                        <span>All Products</span>
+                    </a>
+                    <!-- Dynamic categories will be loaded here -->
+                </div>
+                <div class="pt-8 text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 mb-2">Account</div>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                    href="login.html">
+                    <span class="material-symbols-outlined">login</span>
+                    <span>Login</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                    href="registro.html">
+                    <span class="material-symbols-outlined">person_add</span>
+                    <span>Register</span>
+                </a>
+            </nav>
+            <div class="p-4 border-t border-slate-200 dark:border-slate-800">
+                <div class="flex items-center gap-3 p-2">
+                    <img class="w-10 h-10 rounded-full border border-slate-200 dark:border-slate-700" id="user-avatar"
+                        src="https://lh3.googleusercontent.com/a/default-user=s96-c" alt="Default User" />
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-semibold truncate" id="user-name">Guest</p>
+                        <p class="text-xs text-slate-500 truncate" id="user-status">Not logged in</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 flex flex-col h-screen overflow-y-auto">
+            <!-- Header -->
+            <header
+                class="sticky top-0 z-10 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-8 py-4 flex items-center justify-between">
+                <div class="flex-1 max-w-xl relative">
+                    <span
+                        class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+                    <input
+                        class="w-full pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-xl focus:ring-2 focus:ring-primary text-sm transition-all"
+                        placeholder="Search for products..." type="text" id="search-input" />
+                </div>
+                <div class="flex items-center gap-4 ml-6">
+                    <a href="carrito.html"
+                        class="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-lg font-medium text-sm hover:opacity-90 transition-opacity">
+                        <span class="material-symbols-outlined text-lg">shopping_cart</span>
+                        <span>Cart (<span id="cart-count">0</span>)</span>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="p-8 max-w-7xl mx-auto w-full">
+                <div class="mb-8 flex justify-between items-end" id="products-heading">
+                    <div>
+                        <h2 class="text-3xl font-black tracking-tight text-slate-900 dark:text-white">Discover Trends
+                        </h2>
+                        <p class="text-slate-500 dark:text-slate-400 mt-1">Curated products for your lifestyle.</p>
+                    </div>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="products-container">
+                    <!-- Products will be loaded here dynamically -->
+                    <div class="col-span-full py-20 text-center text-slate-500">
+                        <p>Loading products...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer
+                class="mt-auto border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-8 py-10">
+                <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-8">
+                    <div class="max-w-xs">
+                        <div class="flex items-center gap-2 mb-4 text-primary font-bold">
+                            <span class="material-symbols-outlined">shopping_bag</span>
+                            <span>ShopEasy</span>
+                        </div>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Your ultimate destination for curated
+                            lifestyle products.</p>
+                    </div>
+                </div>
+                <div
+                    class="max-w-7xl mx-auto mt-12 pt-8 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center text-xs text-slate-400">
+                    <p>© 2026 ShopEasy Inc. All rights reserved.</p>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+
+</html>
